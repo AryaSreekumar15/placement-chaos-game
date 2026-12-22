@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>UNEMPLOYED & OFFLINE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="gameShell" class="game-shell">
+      <canvas id="gameCanvas" width="1200" height="520" aria-label="Unemployed and Offline dinosaur runner"></canvas>
+      <div class="pixel-hud"><span id="score">00000</span><span id="highScore">00000</span></div>
+      <button id="muteButton" class="icon-button" aria-label="Mute sound" title="Mute sound">SOUND</button>
+      <div id="phaseBanner" class="phase-banner" aria-live="polite"></div>
+
+      <section id="startScreen" class="screen start-screen">
+        <div class="start-card">
+          <h1>UNEMPLOYED &amp; OFFLINE</h1>
+          <p class="tagline">No job. No internet. No future. Just running.</p>
+          <button id="startButton" class="primary-button">[ START RUNNING ]</button>
+        </div>
+      </section>
+
+      <section id="howScreen" class="screen how-screen hidden">
+        <div class="how-card">
+          <button id="closeHow" class="close-button" aria-label="Close instructions">×</button>
+          <div class="eyebrow">SURVIVAL MANUAL · REV. 404</div>
+          <h2>HOW TO SURVIVE UNEMPLOYMENT</h2>
+          <div class="how-grid">
+            <div><span class="control-key">SPACE</span><strong>JUMP</strong><p>Clear cacti, submissions and other campus hazards.</p></div>
+            <div><span class="control-key">↓</span><strong>DUCK</strong><p>Dodge flying deadlines and low-hanging notifications.</p></div>
+            <div><span class="control-key">TAP</span><strong>MOBILE</strong><p>Tap the left side to jump. Hold the right side to duck.</p></div>
+          </div>
+          <div class="chaos-guide">
+            <p><b>POP-UPS</b> — close them quickly.</p>
+            <p><b>ADS</b> — wait for Skip, then escape.</p>
+            <p><b>CAPTCHAS</b> — solve before the timer expires.</p>
+          </div>
+          <button id="howStartButton" class="primary-button">I ACCEPT THE TERMS</button>
+        </div>
+      </section>
+
+      <section id="gameOverScreen" class="screen game-over-screen hidden">
+        <div class="game-over-card">
+          <h2>GAME OVER</h2>
+          <div class="offline-result"><span>HI <strong id="statBest">00000</strong></span><strong id="finalScore">00000</strong></div>
+          <div class="gameover-counters">
+            <span><b id="statInterruptions">0</b> survived</span>
+            <span><b id="statPopups">0</b> closed</span>
+            <span><b id="statAds">0</b> ads skipped</span>
+            <span><b id="statCaptcha">0</b> CAPTCHAs</span>
+            <span><b id="statRejections">0</b> rejections</span>
+            <span><b id="statRecruiters">0</b> recruiters</span>
+          </div>
+          <p id="endingText" class="ending-text"></p>
+          <button id="restartButton" class="restart-icon" aria-label="Restart">↻</button>
+          <button id="shareButton" class="text-button">SHARE SCORE</button>
+        </div>
+      </section>
+
+      <div id="mobileControls" class="mobile-controls" aria-label="Touch controls">
+        <button id="jumpButton" class="touch-button jump-touch">JUMP</button>
+        <button id="duckButton" class="touch-button duck-touch">DUCK</button>
+      </div>
+    </section>
+    <section id="offlineMessage" class="offline-message">
+      <h2>No internet</h2>
+      <p>Try:</p>
+      <ul>
+        <li>Checking the network cables, modem, and router.</li>
+        <li>Reconnecting to Wi-Fi.</li>
+        <li class="network-link">Running Windows Network Diagnostics.</li>
+      </ul>
+      <p class="offline-joke">Internet disconnected. Employment opportunities disconnected too.</p>
+      <small>ERR_INTERNET_DISCONNECTED</small>
+    </section>
+    <div id="brainrotLayer" class="brainrot-layer"></div>
+    <div id="notificationLayer" class="notification-layer"></div>
+    <div id="popupLayer" class="popup-layer"></div>
+    <div id="adLayer" class="ad-layer"></div>
+    <div id="captchaLayer" class="captcha-layer"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
